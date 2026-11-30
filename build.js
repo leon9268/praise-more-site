@@ -18,9 +18,14 @@ const TODAY = new Date().toISOString().slice(0, 10);
 const P = D.pages || {};
 const QUOTE = '/schools/#quote';
 const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
+const ZH = S.nameZh || '';
+const BRAND = ZH ? `Praise More ${ZH}` : 'Praise More';
 const ORG = {
   '@type': 'EducationalOrganization', '@id': `${SITE}/#org`, name: 'Praise More',
-  alternateName: ['Praise', 'Praise Education Centre', 'Praise More 家庭及校園專業支援配對平台'],
+  alternateName: [...(ZH ? [ZH, BRAND, `Praise More（${ZH}）`] : []), 'Praise', 'Praise Education Centre', 'Praise More 香港校園及家庭專業支援平台'],
+  slogan: '連結校園與家庭，精準配對每份專業支援',
+  knowsAbout: ['影子老師', '特殊教育需要（SEN）支援', '校本興趣班', 'AI 教育', '「智」啟學教撥款', '腦效能訓練', '到校支援服務', '遊學團', '校園清潔及消毒', '長效抗菌塗層'],
+  hasOfferCatalog: D.categories.map(c => ({ '@type': 'OfferCatalog', name: c.name, itemListElement: D.services.filter(x => x.category === c.id).map(x => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: x.name, url: `${SITE}/services/${x.slug}/` } })) })),
   url: `${SITE}/`, logo: `${SITE}/assets/logo-512.png`, image: `${SITE}/assets/logo-512.png`,
   description: S.description, email: S.email, telephone: `+852-${S.phone.replace(/\s/g, '-')}`,
   areaServed: { '@type': 'AdministrativeArea', name: 'Hong Kong' },
@@ -75,8 +80,9 @@ function photo(ph, alt, { lazy = false, video = '' } = {}) {
 const MARK ='<img src="/assets/logo-192.png" alt="" width="40" height="40">';
 
 /* ---------- shell ---------- */
-function head({ title, full, desc, url, graph = [], type = 'website', image = '' }) {
-  const t = full || (title ? `${title}｜Praise More` : S.title);
+function head({ title, full, desc, url, graph = [], type = 'website', image = '', noindex = false }) {
+  let t = full || (title ? `${title}｜Praise More` : S.title);
+  if (ZH && t.endsWith('｜Praise More')) t += ` ${ZH}`;
   const abs = SITE + url;
   const g = { '@context': 'https://schema.org', '@graph': [ORG, ...graph] };
   return `<!doctype html><html lang="zh-Hant-HK"><head>
@@ -85,9 +91,9 @@ function head({ title, full, desc, url, graph = [], type = 'website', image = ''
 <meta name="description" content="${esc(desc || S.description)}">
 <meta name="theme-color" content="#07120a">
 <meta property="og:title" content="${esc(t)}"><meta property="og:description" content="${esc(desc || S.description)}">
-<meta property="og:type" content="${type}"><meta property="og:site_name" content="Praise More"><meta property="og:locale" content="zh_HK">
+<meta property="og:type" content="${type}"><meta property="og:site_name" content="${BRAND}"><meta property="og:locale" content="zh_HK">
 <meta property="og:url" content="${abs}"><meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="${abs}">
+${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${abs}">`}
 <link rel="icon" href="/assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 ${image ? `<meta property="og:image" content="${image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">` : `<meta property="og:image" content="${SITE}/assets/logo-512.png">`}
@@ -352,7 +358,7 @@ function pageContact() {
 }
 
 function page404() {
-  return head({ title: '找不到頁面', url: '/404' }) + header('') + `<main id="main" class="lost"><div><h1>404</h1><p style="opacity:.7;margin:10px 0 30px">找不到此頁面</p><a class="btn btn--lime" href="/">返回主頁</a></div></main>` + footer();
+  return head({ title: '找不到頁面', url: '/404', noindex: true }) + header('') + `<main id="main" class="lost"><div><h1>404</h1><p style="opacity:.7;margin:10px 0 30px">找不到此頁面</p><a class="btn btn--lime" href="/">返回主頁</a></div></main>` + footer();
 }
 
 function pageSchools() {
@@ -498,7 +504,7 @@ const redirects = [
 ];
 write('_redirects', redirects.join('\n') + '\n');
 const urls = ['/', '/about/', '/services/', '/schools/', '/articles/', '/history/', '/contact/', ...D.services.map(svcUrl), ...A.map(artUrl)];
-write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(u => `<url><loc>${SITE}${u}</loc><lastmod>${TODAY}</lastmod></url>`).join('')}</urlset>\n`);
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(u => { const a = A.find(x => artUrl(x) === u); return `<url><loc>${SITE}${u}</loc>${a ? `<lastmod>${a.date}</lastmod>` : ''}</url>`; }).join('')}</urlset>\n`);
 // llms.txt — plain-text site guide for AI search engines (https://llmstxt.org)
 const llmsSvc = c => byCat(c.id).map(x => `- [${x.name}](${SITE}${svcUrl(x)}): ${x.subtitle}。${x.summary || x.intro}`).join('\n');
 const plain = t => String(t ?? '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
@@ -511,11 +517,13 @@ const mdSection = sec => [
   sec.note && plain(sec.note), sec.after && plain(sec.after)
 ].filter(Boolean).join('\n\n');
 const mdFaq = faq => faq && faq.length ? '### 常見問題\n\n' + faq.map(f => Array.isArray(f) ? { q: f[0], a: f[1] } : f).map(f => `**問：${f.q}**\n答：${f.a}`).join('\n\n') : '';
-write('llms.txt', `# Praise More
+write('llms.txt', `# Praise More${ZH ? `（${ZH}）` : ''}
 
 > ${S.description}
 
-Praise More（前身 Praise Education Centre）由${S.author ? ` ${S.author.name}（${S.author.nameEn}）` : ''}創辦，深耕香港教育 ${S.foundedYears} 年、服務超過 30,000 個家庭，為香港學校及家庭配對專業導師及支援服務。
+品牌定位：香港校園及家庭專業支援平台——B2B 為學校提供校本課程及到校服務，B2C 為家長配對導師及家庭支援。
+
+Praise More${ZH ? `（中文名：${ZH}）` : ''}（前身 Praise Education Centre）由${S.author ? ` ${S.author.name}（${S.author.nameEn}）` : ''}創辦，深耕香港教育 ${S.foundedYears} 年、服務超過 30,000 個家庭，為香港學校及家庭配對專業導師及支援服務。
 
 - 服務地區：香港
 - 服務對象：幼稚園、小學、中學、特殊學校，以及家長
@@ -549,7 +557,7 @@ ${A.map(a => `- [${a.title}](${SITE}${artUrl(a)}): ${a.desc}`).join('\n')}
 - [聯絡我們](${SITE}/contact/): WhatsApp、電話及電郵
 `);
 write('llms-full.txt', [
-  `# Praise More — 完整內容\n\n> ${S.description}\n\n網站：${SITE}｜WhatsApp／電話 ${S.phone}｜電郵 ${S.email}｜${S.tutorCheck}；${S.tutorQual}`,
+  `# Praise More${ZH ? `（${ZH}）` : ''} — 完整內容\n\n> ${S.description}\n\n網站：${SITE}｜WhatsApp／電話 ${S.phone}｜電郵 ${S.email}｜${S.tutorCheck}；${S.tutorQual}`,
   `## 關於我們\n\n${D.about.intro}\n\n${D.about.mission}\n\n### 專業配對流程\n\n${D.about.process.map((x, i) => `${i + 1}. ${x.t}——學校：${x.school}；家長：${x.parent}`).join('\n')}`,
   ...D.categories.map(c => `## ${c.name}\n\n` + byCat(c.id).map(x => [
     `### ${x.name}\n\n網址：${SITE}${svcUrl(x)}\n\n${x.subtitle}。${x.summary ? `${x.summary} ` : ''}${x.intro}`,
@@ -565,5 +573,6 @@ write('llms-full.txt', [
     a.sources && `資料來源：${a.sources.map(([t, u]) => `${t}（${u}）`).join('；')}`
   ].filter(Boolean).join('\n\n')).join('\n\n')
 ].join('\n\n') + '\n');
-write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${SITE}/sitemap.xml\n`);
+const BOTS = ['Googlebot', 'Bingbot', 'Google-Extended', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'ClaudeBot', 'Claude-SearchBot', 'Applebot-Extended'];
+write('robots.txt', `# Praise More ${ZH} — 歡迎搜尋引擎及 AI 爬蟲收錄（/api/ 為表格後端，毋須收錄）\n\nUser-agent: *\nAllow: /\nDisallow: /api/\n\n${BOTS.map(b => `User-agent: ${b}`).join('\n')}\nAllow: /\nDisallow: /api/\n\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log(`Built ${urls.length + 1} pages → dist/`);

@@ -1,8 +1,8 @@
 {
   "site": {
     "name": "Praise More",
-    "title": "Praise More｜家庭及校園專業支援配對平台",
-    "description": "Praise 深耕香港教育 18 年、服務超過 30,000 個家庭。為家長配對影子老師、SEN 導師及上門導師，為學校提供 AI 課程、校本興趣班、遊學團及校園消毒。WhatsApp 即查。",
+    "title": "Praise More 培爾思｜香港校園及家庭專業支援平台",
+    "description": "Praise More（培爾思）深耕香港教育 18 年、服務超過 30,000 個家庭。為學校提供 AI 校本課程、「智」啟學教計劃、腦效能提升、到校支援及遊學團；為家長配對影子老師、SEN 導師及上門導師。",
     "keywords": "Praise More, SEN, 特殊教育需要, 影子老師, 上門導師, 上門興趣班, 校本興趣班, 腦效能訓練, 校園清潔消毒, 學校遊學團, 香港",
     "phone": "6620 3724",
     "whatsapp": "85266203724",
@@ -13,7 +13,7 @@
     "gtag": "G-CHZ9GBT680",
     "url": "https://www.praisemore.com.hk",
     "foundedYears": 18,
-    "seoTitle": "香港影子老師、SEN 支援及學校到校服務｜Praise More",
+    "seoTitle": "Praise More 培爾思｜香港校園及家庭專業支援平台｜學校 AI 課程・影子老師・SEN 支援",
     "replyPromise": "一個工作天內回覆",
     "tutorCheck": "所有導師均已完成性罪行定罪紀錄查核",
     "tutorQual": "家長服務導師最少具備幼兒教育資格",
@@ -22,7 +22,8 @@
       "nameEn": "Sarah Hui",
       "role": "Praise More 創辦人",
       "bio": "許秀香老師（Sarah Hui）是 Praise More 創辦人，帶領 Praise 團隊深耕香港教育 18 年，服務超過三萬個家庭。"
-    }
+    },
+    "nameZh": "培爾思"
   },
   "home": {
     "photo": "home",
