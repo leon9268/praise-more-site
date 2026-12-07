@@ -25,7 +25,7 @@ const ORG = {
   alternateName: [...(ZH ? [ZH, BRAND, `Praise More（${ZH}）`] : []), 'Praise', 'Praise Education Centre', 'Praise More 香港校園及家庭專業支援平台'],
   slogan: '連結校園與家庭，精準配對每份專業支援',
   knowsAbout: ['影子老師', '特殊教育需要（SEN）支援', '校本興趣班', 'AI 教育', '「智」啟學教撥款', '腦效能訓練', '到校支援服務', '遊學團', '校園清潔及消毒', '長效抗菌塗層'],
-  hasOfferCatalog: D.categories.map(c => ({ '@type': 'OfferCatalog', name: c.name, itemListElement: D.services.filter(x => x.category === c.id).map(x => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: x.name, url: `${SITE}/services/${x.slug}/` } })) })),
+  hasOfferCatalog: D.categories.map(c => ({ '@type': 'OfferCatalog', name: c.name, itemListElement: D.services.filter(x => x.category === c.id).map(x => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: x.name, url: `${SITE}${x.url || `/services/${x.slug}/`}` } })) })),
   url: `${SITE}/`, logo: `${SITE}/assets/logo-512.png`, image: `${SITE}/assets/logo-512.png`,
   description: S.description, email: S.email, telephone: `+852-${S.phone.replace(/\s/g, '-')}`,
   areaServed: { '@type': 'AdministrativeArea', name: 'Hong Kong' },
@@ -41,7 +41,7 @@ const faqBlock = (faq, title = '常見問題') => faq && faq.length ? `<div clas
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const cats = Object.fromEntries(D.categories.map(c => [c.id, c]));
 const byCat = id => D.services.filter(s => s.category === id);
-const svcUrl = s => `/services/${s.slug}/`;
+const svcUrl = s => s.url || `/services/${s.slug}/`;
 
 const ICONS = {
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
@@ -481,7 +481,7 @@ fs.rmSync(OUT, { recursive: true, force: true });
 fs.cpSync(path.join(__dirname, 'static'), OUT, { recursive: true });
 write('index.html', pageHome());
 write('services/index.html', pageServices());
-D.services.forEach(s => write(`services/${s.slug}/index.html`, pageService(s)));
+D.services.filter(s => !s.url).forEach(s => write(`services/${s.slug}/index.html`, pageService(s)));
 write('about/index.html', pageAbout());
 write('history/index.html', pageHistory());
 write('contact/index.html', pageContact());
@@ -561,7 +561,7 @@ write('llms-full.txt', [
   `## 關於我們\n\n${D.about.intro}\n\n${D.about.mission}\n\n### 專業配對流程\n\n${D.about.process.map((x, i) => `${i + 1}. ${x.t}——學校：${x.school}；家長：${x.parent}`).join('\n')}`,
   ...D.categories.map(c => `## ${c.name}\n\n` + byCat(c.id).map(x => [
     `### ${x.name}\n\n網址：${SITE}${svcUrl(x)}\n\n${x.subtitle}。${x.summary ? `${x.summary} ` : ''}${x.intro}`,
-    ...x.sections.map(mdSection).map(t => t.replace(/^### /, '#### ')),
+    ...(x.sections || []).map(mdSection).map(t => t.replace(/^### /, '#### ')),
     mdFaq(x.faq).replace(/^### /, '#### '),
     x.notice && `注意：${x.notice}`, x.disclaimer && '注意：此服務屬教育訓練，並非醫療診斷或治療。'
   ].filter(Boolean).join('\n\n')).join('\n\n')),
