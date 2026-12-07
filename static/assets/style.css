@@ -465,3 +465,16 @@ section{position:relative}
 .step__d b,.flow__d b{display:inline-block;margin-right:8px;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--lime);color:#07120a}
 .flow__d{display:block;margin-top:10px;font-size:13px;line-height:1.7;opacity:.75}
 @media (max-width:560px){.hero__ctabox{max-width:none;width:100%}}
+/* Featured spotlight: Mood Weather Station */
+.weather-spot{margin-top:28px;background:#fff;border:1.5px solid rgba(79,154,28,.22);border-radius:var(--radius);padding:clamp(26px,4vw,44px);display:grid;grid-template-columns:1.08fr 1fr;gap:clamp(24px,4vw,48px);align-items:center;box-shadow:0 24px 60px -28px rgba(7,18,10,.16)}
+.weather-spot__meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}
+.weather-spot__badge{display:inline-flex;align-items:center;padding:4px 12px;border-radius:999px;background:var(--night);color:var(--lime);font-size:12px;font-weight:700;letter-spacing:.06em}
+.weather-spot__sub{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--green);text-transform:uppercase}
+.weather-spot h3{font-size:clamp(24px,3vw,36px);line-height:1.18;font-weight:900;color:var(--ink);letter-spacing:-.02em}
+.weather-spot__lead{margin-top:14px;font-size:15.5px;line-height:1.75;color:var(--muted)}
+.weather-spot__tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;list-style:none}
+.weather-spot__tags li{padding:5px 12px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--ink)}
+.weather-spot__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.weather-spot__img{background:#fff;border:1px solid var(--line);border-radius:20px;padding:12px;overflow:hidden}
+.weather-spot__img img{width:100%;height:auto;border-radius:14px;object-fit:contain}
+@media (max-width:900px){.weather-spot{grid-template-columns:1fr}.weather-spot__img{order:-1}}

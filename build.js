@@ -205,6 +205,28 @@ function pageHome() {
   <section class="sec sec--tint" id="services"><div class="wrap">
     <div class="sec-head"><div><span class="kicker">SERVICES · 服務介紹</span><h2 data-reveal>由校園到家庭<br>一站同行</h2></div><p data-reveal data-reveal-delay="1">學校及家長兩大範疇、${D.services.length} 項服務，按需要精準配對。</p></div>
     <div class="bento">${bento}</div>
+    <article class="weather-spot" data-reveal>
+      <div>
+        <div class="weather-spot__meta">
+          <span class="weather-spot__badge">全新焦點・初小 P1–P3</span>
+          <span class="weather-spot__sub">MOOD WEATHER STATION</span>
+        </div>
+        <h3>心情氣象台情緒戲劇計劃</h3>
+        <p class="weather-spot__lead">「情緒無分好壞，只係內心天氣轉變。」透過 Happy、Dida、小暴雷、驚驚豬與 Chill Chill 五位天氣小精靈及 W.E.A.R. 四部曲，讓初小及 SEN 學生透過戲劇安全表達與調節情緒。</p>
+        <ul class="weather-spot__tags">
+          <li>配合《4Rs 精神健康約章》</li>
+          <li>可配校本及全方位學習津貼</li>
+          <li>附永久留校公仔教具箱</li>
+        </ul>
+        <div class="weather-spot__cta">
+          <a class="btn btn--lime" href="/weather/">了解計劃詳情 ${icon('arrow')}</a>
+          <a class="btn btn--dark" href="/weather/#contact">預約試教 / 索取報價</a>
+        </div>
+      </div>
+      <a class="weather-spot__img" href="/weather/" aria-label="進入心情氣象台情緒戲劇計劃專頁">
+        <img src="/assets/photos/mood-weather-lineup.jpg" alt="心情氣象台 5 隻天氣小精靈：Happy、Dida、小暴雷、驚驚豬、Chill Chill" loading="lazy" decoding="async">
+      </a>
+    </article>
   </div></section>
   <section class="sec sec--dark"><div class="wrap">
     <div class="sec-head"><div><span class="kicker">WHY PRAISE MORE</span><h2 data-reveal>為甚麼選擇<br>Praise More</h2></div><p data-reveal data-reveal-delay="1">${esc(H.intro)}</p></div>
