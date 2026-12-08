@@ -484,3 +484,10 @@ section{position:relative}
 .gallery__item{margin:0;border-radius:18px;overflow:hidden;background:#fff;border:1px solid var(--line)}
 .gallery__item img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
 .gallery__item figcaption{font-size:13px;padding:10px 14px;opacity:.8}
+/* stop wide content (tables) from pushing the article past the screen */
+.detail>article{min-width:0}
+.tbl--two .tbl td:first-child{width:30%}
+.tbl--two .tbl td:nth-child(2){color:var(--ink);font-weight:500;line-height:1.75}
+/* low-resolution feature photo: show at its own size instead of stretching */
+.feature-img--small{max-width:720px}
+.feature-img--small img{display:block;width:100%;height:auto}

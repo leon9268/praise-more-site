@@ -208,11 +208,11 @@ function pageHome() {
     <article class="weather-spot" data-reveal>
       <div>
         <div class="weather-spot__meta">
-          <span class="weather-spot__badge">全新焦點・初小 P1–P3</span>
+          <span class="weather-spot__badge">全新焦點・幼稚園／初小 P.1–P.3</span>
           <span class="weather-spot__sub">MOOD WEATHER STATION</span>
         </div>
         <h3>心情氣象台情緒戲劇計劃</h3>
-        <p class="weather-spot__lead">「情緒無分好壞，只係內心天氣轉變。」透過 Happy、Dida、小暴雷、驚驚豬與 Chill Chill 五位天氣小精靈及 W.E.A.R. 四部曲，讓初小及 SEN 學生透過戲劇安全表達與調節情緒。</p>
+        <p class="weather-spot__lead">「情緒無分好壞，只係內心天氣轉變。」透過 Happy、Dida、小暴雷、驚驚豬與 Chill Chill 五位天氣小精靈及 W.E.A.R. 四部曲，讓幼稚園、初小及 SEN 學生透過戲劇安全表達與調節情緒。</p>
         <ul class="weather-spot__tags">
           <li>配合《4Rs 精神健康約章》</li>
           <li>可配校本及全方位學習津貼</li>
@@ -275,7 +275,7 @@ function pageService(s) {
   const blocks = s.sections.map(sec => `<div class="block">
     <h2 data-reveal>${esc(sec.h)}</h2>${sec.p ? `<p data-reveal>${esc(sec.p)}</p>` : ''}
     ${sec.items ? items(sec.items) : ''}
-    ${sec.table ? table(sec.table) : ''}
+    ${sec.table ? (sec.table.wrap ? `<div class="tbl--wrap-all tbl--two">${table(sec.table)}</div>` : table(sec.table)) : ''}
     ${sec.gallery ? `<div class="gallery">${sec.gallery.map(g => `<figure class="gallery__item" data-reveal><img src="/assets/photos/${g.src}.webp" alt="${esc(g.alt)}" loading="lazy" decoding="async">${g.cap ? `<figcaption>${esc(g.cap)}</figcaption>` : ''}</figure>`).join('')}</div>` : ''}
     ${sec.certs ? `<div class="certs">${sec.certs.map(c => `<figure class="cert" data-reveal>${c.img ? `<div class="cert__logo"><img src="${c.img}" alt="${esc(c.alt || c.title)}" loading="lazy"></div>` : ''}<figcaption><strong>${esc(c.title)}</strong>${c.text ? `<span>${esc(c.text)}</span>` : ''}${c.url ? `<a href="${c.url}" target="_blank" rel="noopener">${esc(c.link || '查看來源')}</a>` : ''}</figcaption></figure>`).join('')}</div>` : ''}
     ${sec.note ? `<div class="note" data-reveal>${sec.note}</div>` : ''}
@@ -302,7 +302,7 @@ function pageService(s) {
     <aside class="aside"><h4>${esc(c.name)}</h4><nav>${sib.map(x => `<a href="${svcUrl(x)}"${x.slug === s.slug ? ' aria-current="page"' : ''}>${esc(x.name)}</a>`).join('')}</nav>
       ${isSchool ? `<a class="btn btn--lime" href="${QUOTE}">${icon('mail')}索取報價</a>` : `<a class="btn btn--lime" href="${WA}" target="_blank" rel="noopener">${WA_ICON}WhatsApp 查詢</a>`}</aside>
     <article>
-      ${s.image ? `<figure class="feature-img" data-reveal><img src="${IMG}${s.image}" alt="${esc(s.photoAlt || s.name)}"></figure>` : photo(s.photo, s.photoAlt, { video: s.video })}
+      ${s.image ? `<figure class="feature-img" data-reveal><img src="${IMG}${s.image}" alt="${esc(s.photoAlt || s.name)}"></figure>` : (s.photoSmall ? `<figure class="feature-img feature-img--small" data-reveal><img src="/assets/photos/${s.photo}-800.webp" alt="${esc(s.photoAlt)}" width="800" height="447" decoding="async"></figure>` : photo(s.photo, s.photoAlt, { video: s.video }))}
       <p class="lead" data-reveal>${esc(s.summary || s.intro)}</p>
       ${s.summary ? `<p class="intro2" data-reveal>${esc(s.intro)}</p>` : ''}
       ${blocks}
