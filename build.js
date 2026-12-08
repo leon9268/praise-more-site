@@ -24,7 +24,7 @@ const ORG = {
   '@type': 'EducationalOrganization', '@id': `${SITE}/#org`, name: 'Praise More',
   alternateName: [...(ZH ? [ZH, BRAND, `Praise More（${ZH}）`] : []), 'Praise', 'Praise Education Centre', 'Praise More 香港校園及家庭專業支援平台'],
   slogan: '連結校園與家庭，精準配對每份專業支援',
-  knowsAbout: ['影子老師', '特殊教育需要（SEN）支援', '校本興趣班', 'AI 教育', '「智」啟學教撥款', '腦效能訓練', '到校支援服務', '遊學團', '校園清潔及消毒', '長效抗菌塗層'],
+  knowsAbout: ['影子老師', '特殊教育需要（SEN）支援', '校本興趣班', '情緒戲劇教育', '4Rs 精神健康約章', 'AI 教育', '「智」啟學教撥款', '腦效能訓練', '到校支援服務', '航天科技研學團', '遊學團', '校園清潔及消毒', '長效抗菌塗層', '一站式校園後勤及活動支援', '學校採購及跨境教學用材代購'],
   hasOfferCatalog: D.categories.map(c => ({ '@type': 'OfferCatalog', name: c.name, itemListElement: D.services.filter(x => x.category === c.id).map(x => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: x.name, url: `${SITE}${x.url || `/services/${x.slug}/`}` } })) })),
   url: `${SITE}/`, logo: `${SITE}/assets/logo-512.png`, image: `${SITE}/assets/logo-512.png`,
   description: S.description, email: S.email, telephone: `+852-${S.phone.replace(/\s/g, '-')}`,
