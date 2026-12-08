@@ -42,6 +42,7 @@ const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').re
 const cats = Object.fromEntries(D.categories.map(c => [c.id, c]));
 const byCat = id => D.services.filter(s => s.category === id);
 const svcUrl = s => s.url || `/services/${s.slug}/`;
+const navName = s => s.shortName || s.name;
 
 const ICONS = {
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
@@ -107,7 +108,7 @@ ${ld(g)}
 }
 
 function megaCols() {
-  return D.categories.map(c => `<div><h4>${esc(c.name)}</h4>${byCat(c.id).map(s => `<a href="${svcUrl(s)}">${esc(s.name)}</a>`).join('')}</div>`).join('');
+  return D.categories.map(c => `<div><h4>${esc(c.name)}</h4>${byCat(c.id).map(s => `<a href="${svcUrl(s)}">${esc(navName(s))}</a>`).join('')}</div>`).join('');
 }
 
 function header(active, light = false) {
@@ -128,7 +129,7 @@ function header(active, light = false) {
 </div></header>
 <div class="drawer" aria-label="流動選單">
   <a href="/">主頁</a><a href="/about/">關於我們</a>
-  <details><summary>服務介紹 +</summary>${D.categories.map(c => `<h5>${esc(c.name)}</h5>${byCat(c.id).map(s => `<a href="${svcUrl(s)}">${esc(s.name)}</a>`).join('')}`).join('')}</details>
+  <details><summary>服務介紹 +</summary>${D.categories.map(c => `<h5>${esc(c.name)}</h5>${byCat(c.id).map(s => `<a href="${svcUrl(s)}">${esc(navName(s))}</a>`).join('')}`).join('')}</details>
   <a href="/schools/">學校專區</a><a href="/articles/">文章</a><a href="/history/">品牌歷程</a><a href="/contact/">聯絡我們</a>
   <a class="btn btn--lime" href="${WA}" target="_blank" rel="noopener">${WA_ICON}WhatsApp ${esc(S.phone)}</a>
 </div>
@@ -141,8 +142,8 @@ function footer() {
     <div><a class="brand" href="/"><span class="brand__mark">${MARK}</span><span>Praise <b>More</b></span></a>
       <p style="margin-top:18px;max-width:320px">${esc(S.title.split('｜')[1])}。Praise 深耕香港教育 18 年，服務超過三萬個家庭。</p>
       <div class="socials"><a href="${S.facebook}" target="_blank" rel="noopener" aria-label="Facebook">${icon('fb')}</a><a href="${S.instagram}" target="_blank" rel="noopener" aria-label="Instagram">${icon('ig')}</a><a href="${WA}" target="_blank" rel="noopener" aria-label="WhatsApp">${WA_ICON}</a><a href="mailto:${S.email}" aria-label="電郵">${icon('mail')}</a></div></div>
-    <div><h5>學校服務</h5>${byCat('school').map(s => `<a href="${svcUrl(s)}">${esc(s.name)}</a>`).join('')}</div>
-    <div><h5>家長服務</h5>${byCat('family').map(s => `<a href="${svcUrl(s)}">${esc(s.name)}</a>`).join('')}</div>
+    <div><h5>學校服務</h5>${byCat('school').map(s => `<a href="${svcUrl(s)}">${esc(navName(s))}</a>`).join('')}</div>
+    <div><h5>家長服務</h5>${byCat('family').map(s => `<a href="${svcUrl(s)}">${esc(navName(s))}</a>`).join('')}</div>
     <div><h5>聯絡我們</h5><a href="${WA}" target="_blank" rel="noopener">總部電話 / WhatsApp<br><strong style="color:#fff">${esc(S.phone)}</strong></a><a href="mailto:${S.email}">${esc(S.email)}</a><a href="/schools/">學校專區／報價</a><a href="/articles/">文章</a><a href="/about/">關於我們</a><a href="/history/">品牌歷程</a></div>
   </div>
   <div class="foot__big" aria-hidden="true">Praise More</div>
@@ -182,12 +183,12 @@ const wrapWords = text => text.split(/(?<=[，。、：；])/).map(seg => [...se
 /* ---------- pages ---------- */
 function pageHome() {
   const H = D.home;
-  const allNames = D.services.map(s => s.name);
+  const allNames = D.services.map(s => navName(s));
   const marquee = `<div class="marquee" aria-hidden="true"><div class="marquee__track">${[0, 1].map(() => `<span>${allNames.map(n => `<span>${esc(n)}</span>`).join('')}</span>`).join('')}</div></div>`;
   const stats = H.stats.map((s, i) => `<div class="stat" data-reveal data-reveal-delay="${i}"><div class="stat__v"><span class="num" data-count="${s.value}">${Number(s.value).toLocaleString('en-US')}</span><small>${esc(s.suffix)}</small></div><div class="stat__l">${esc(s.label)}</div></div>`).join('');
   const bento = D.categories.map(c => `<article class="cat cat--${c.id}" data-tilt data-reveal>
     <div class="cat__orb"></div><span class="cat__tag">${esc(c.tagline)}</span><h3>${esc(c.name)}</h3>
-    <ul>${byCat(c.id).map(s => `<li><a href="${svcUrl(s)}">${esc(s.name)}</a></li>`).join('')}</ul>
+    <ul>${byCat(c.id).map(s => `<li><a href="${svcUrl(s)}">${esc(navName(s))}</a></li>`).join('')}</ul>
     <a class="cat__go" href="/services/#${c.id}" aria-label="查看${esc(c.name)}">${icon('arrow')}</a></article>`).join('');
   const pillars = H.pillars.map((p, i) => `<div class="pillar" data-reveal data-reveal-delay="${i}"><span class="pillar__n">0${i + 1}</span><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></div>`).join('');
   const steps = D.about.process.map((s, i) => `<div class="step" style="--i:${i + 1}"><span class="step__n">0${i + 1}</span><h3>${esc(s.t)}</h3><p class="step__d"><b>學校</b>${esc(s.school)}<br><b>家長</b>${esc(s.parent)}</p><div class="step__bar"></div></div>`).join('');
@@ -273,7 +274,7 @@ function pageService(s) {
   const c = cats[s.category];
   const sib = byCat(s.category);
   const blocks = s.sections.map(sec => `<div class="block">
-    <h2 data-reveal>${esc(sec.h)}</h2>${sec.p ? `<p data-reveal>${esc(sec.p)}</p>` : ''}
+    <h2 data-reveal>${esc(sec.h)}</h2>${sec.photo ? photo(sec.photo, sec.photoAlt || sec.h, { lazy: true }) : ''}${sec.p ? `<p data-reveal>${esc(sec.p)}</p>` : ''}
     ${sec.items ? items(sec.items) : ''}
     ${sec.table ? (sec.table.wrap ? `<div class="tbl--wrap-all tbl--two">${table(sec.table)}</div>` : table(sec.table)) : ''}
     ${sec.gallery ? `<div class="gallery">${sec.gallery.map(g => `<figure class="gallery__item" data-reveal><img src="/assets/photos/${g.src}.webp" alt="${esc(g.alt)}" loading="lazy" decoding="async">${g.cap ? `<figcaption>${esc(g.cap)}</figcaption>` : ''}</figure>`).join('')}</div>` : ''}
@@ -299,7 +300,7 @@ function pageService(s) {
   return head({ title: s.name, full: s.seoTitle, desc: s.seoDesc || `${s.name}：${s.subtitle}。${s.intro}`.slice(0, 160), url: svcUrl(s), graph, image: ogImg(s.photo) }) + header('services') + `<main id="main">
   ${hero({ variant: s.category, eyebrow: `${c.name} · ${c.tagline}`, title: [s.name], lead: s.subtitle, crumbs: `<a href="/">主頁</a> / <a href="/services/">服務介紹</a> / ${esc(s.name)}`, cta: false })}
   <section class="sec"><div class="wrap detail">
-    <aside class="aside"><h4>${esc(c.name)}</h4><nav>${sib.map(x => `<a href="${svcUrl(x)}"${x.slug === s.slug ? ' aria-current="page"' : ''}>${esc(x.name)}</a>`).join('')}</nav>
+    <aside class="aside"><h4>${esc(c.name)}</h4><nav>${sib.map(x => `<a href="${svcUrl(x)}"${x.slug === s.slug ? ' aria-current="page"' : ''}>${esc(navName(x))}</a>`).join('')}</nav>
       ${isSchool ? `<a class="btn btn--lime" href="${QUOTE}">${icon('mail')}索取報價</a>` : `<a class="btn btn--lime" href="${WA}" target="_blank" rel="noopener">${WA_ICON}WhatsApp 查詢</a>`}</aside>
     <article>
       ${s.image ? `<figure class="feature-img" data-reveal><img src="${IMG}${s.image}" alt="${esc(s.photoAlt || s.name)}"></figure>` : (s.photoSmall ? `<figure class="feature-img feature-img--small" data-reveal><img src="/assets/photos/${s.photo}-800.webp" alt="${esc(s.photoAlt)}" width="800" height="447" decoding="async"></figure>` : photo(s.photo, s.photoAlt, { video: s.video }))}
