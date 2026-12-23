@@ -102,6 +102,7 @@ ${ld(g)}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css?v=${VER}">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M4D68FMV"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=${S.gtag}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${S.gtag}');</script>
 </head><body>`;
