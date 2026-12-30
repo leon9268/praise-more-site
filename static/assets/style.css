@@ -490,4 +490,5 @@ section{position:relative}
 .tbl--two .tbl td:nth-child(2){color:var(--ink);font-weight:500;line-height:1.75}
 /* low-resolution feature photo: show at its own size instead of stretching */
 .feature-img--small{max-width:720px}
+.tbl--compare .tbl td:first-child{width:20%}.tbl--compare .tbl td:nth-child(2),.tbl--compare .tbl td:nth-child(3){width:40%;line-height:1.75}
 .feature-img--small img{display:block;width:100%;height:auto}
